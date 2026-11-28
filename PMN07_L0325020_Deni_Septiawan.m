@@ -1,6 +1,64 @@
 
 
 
+clc;
+clear;
+close all;
+
+% =========================================================
+% PROGRAM PENYELESAIAN SPL DENGAN LIMA METODE
+% 1. Eliminasi Gauss
+% 2. Gauss-Jordan
+% 3. Dekomposisi LU
+% 4. Jacobi
+% 5. Gauss-Seidel
+% Variabel: p, q, r, s, t
+% =========================================================
+
+
+%% 1. INISIALISASI MATRIKS DAN PARAMETER
+
+A = [ 5 -1 -1  0  0;
+     -1  5 -1 -1  0;
+     -1 -1  4 -1 -1;
+      0  0  1  4 -2;
+      0  1 -1  1  4 ];
+
+b = [-1; 2; 6; 2; -1];
+
+n = length(b);
+tol = 0.001;
+max_iter = 20;
+
+AugG = [A, b];
+AugJ = [A, b];
+
+x_gauss = zeros(n,1);
+x_gj = zeros(n,1);
+
+L = eye(n);
+U = zeros(n,n);
+y = zeros(n,1);
+x_lu = zeros(n,1);
+
+x_jacobi = zeros(n,1);
+xj_baru = zeros(n,1);
+E_jacobi = Inf;
+iter_jacobi = 0;
+
+x_gs = zeros(n,1);
+xgs_baru = zeros(n,1);
+E_gs = Inf;
+iter_gs = 0;
+
+waktu = zeros(1,5);
+
+disp('MATRIKS KOEFISIEN A:');
+disp(A);
+
+disp('VEKTOR KONSTANTA b:');
+disp(b);
+
 %% 2. METODE ELIMINASI GAUSS
 
 fprintf('\n========== METODE ELIMINASI GAUSS ==========\n');
@@ -356,4 +414,3 @@ fprintf('Waktu = %.9f detik\n', waktu_urut(end));
 fprintf('\n============================================\n');
 fprintf('PROGRAM SELESAI\n');
 fprintf('============================================\n');
-
